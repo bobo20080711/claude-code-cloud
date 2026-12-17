@@ -107,8 +107,13 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def _path(self):
+        from urllib.parse import urlparse
+        return urlparse(self.path).path
+
     def do_GET(self):
-        if self.path.rstrip("/").endswith("/v1/models") or self.path.rstrip("/").endswith("/models"):
+        p = self._path()
+        if p.rstrip("/").endswith("/v1/models") or p.rstrip("/").endswith("/models"):
             # Claude Code 2.1.x 会用它认可的模型 id 做白名单校验，
             # 这里返回当前代的全部合法 id，实际后端由 pick_model() 映射。
             ids = [
@@ -125,7 +130,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send_json({"error": {"type": "not_found", "message": self.path}}, 404)
 
     def do_POST(self):
-        if not self.path.rstrip("/").endswith("/v1/messages"):
+        if not self._path().rstrip("/").endswith("/v1/messages"):
             self._send_json({"error": {"type": "not_found", "message": self.path}}, 404)
             return
         length = int(self.headers.get("Content-Length", "0"))
