@@ -109,9 +109,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.rstrip("/").endswith("/v1/models") or self.path.rstrip("/").endswith("/models"):
+            # Claude Code 2.1.x 会用它认可的模型 id 做白名单校验，
+            # 这里返回当前代的全部合法 id，实际后端由 pick_model() 映射。
+            ids = [
+                "claude-opus-4-6", "claude-opus-4-7", "claude-opus-4-8",
+                "claude-opus-5", "claude-opus-5-5",
+                "claude-sonnet-4-6", "claude-sonnet-5", "claude-sonnet-5-5",
+                "claude-haiku-4-5", "claude-haiku-5-5",
+                "claude-3-5-sonnet-20241022", "claude-3-5-haiku-20241022",
+            ]
             self._send_json({"data": [
-                {"id": "claude-3-5-sonnet-20241022", "object": "model", "created": 0, "owned_by": "bridge"},
-                {"id": "claude-3-5-haiku-20241022", "object": "model", "created": 0, "owned_by": "bridge"},
+                {"id": i, "object": "model", "created": 0, "owned_by": "bridge"} for i in ids
             ]})
         else:
             self._send_json({"error": {"type": "not_found", "message": self.path}}, 404)
