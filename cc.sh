@@ -73,8 +73,8 @@ cat > "$LAUNCH" <<EOI
 #!/usr/bin/env bash
 export ANTHROPIC_BASE_URL="http://127.0.0.1:${BRIDGE_PORT}"
 export ANTHROPIC_API_KEY="unused"
-export ANTHROPIC_MODEL="claude-3-5-sonnet-20241022"
-export ANTHROPIC_SMALL_FAST_MODEL="claude-3-5-haiku-20241022"
+export ANTHROPIC_MODEL="claude-sonnet-5-5"
+export ANTHROPIC_SMALL_FAST_MODEL="claude-haiku-5-5"
 cd "$PROJ"
 echo "=== Claude Code 会话 | 项目: $PROJ | 断线后重连: cc.sh $PROJ $SESSION ==="
 exec claude
